@@ -14,3 +14,15 @@ arriving_from           TEXT NOT NULL,
 scheduled_arrival       TEXT NOT NULL,
 status                  TEXT NOT NULL);
 ''')
+
+c.execute('''INSERT INTO flights(airline,flight,arriving_from,scheduled_arrival,status) 
+VALUES
+    ('Atlas Global', 'KK 1335', 'Beirut', '08:40', 'LANDED'),
+    ('Turkish Airlines', 'TK 879', 'Tehran', '08:40', 'LANDED'),
+    ('American Eagle', 'AE 123', 'Puerto Rico', '13:15', 'DELAYED'),
+    ('Air Canada', '224', 'Chicago', '12:00', 'CANCELLED');
+''')
+
+c.commit() # This is how inserts save to file
+conn.close()
+print('Database created successfully')
