@@ -23,6 +23,6 @@ VALUES
     ('Air Canada', '224', 'Chicago', '12:00', 'CANCELLED');
 ''')
 
-c.commit() # This is how inserts save to file
+conn.commit() # This is how inserts save to file
 conn.close()
 print('Database created successfully')
