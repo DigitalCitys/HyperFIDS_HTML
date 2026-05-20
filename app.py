@@ -6,3 +6,15 @@ import sqlite3
 # Browser = customer, Flask = waiter, database = kitchen, HTML page = table where food is served
 
 app = Flask(__name__) # Creates web app. __name__ is a built-in Python variable that tells Flask where your project lives so it can find your files.
+
+# Write a route, a URL that Flask listens for. When the browser visits the URL, Flask runs a function.
+
+@app.route('/api/flights') # Flask runs this function when the browser visits the URL '/api/flights'
+def get_flight_data():
+    conn = sqlite3.connect('flightdata.db')
+    conn.row_factory = sqlite3.Row # Makes each DB row behave like a dictionary so that we can convert the data to JSON.
+    c = conn.cursor() # Cursor is like the other person on the end of a telephone call
+    c.execute('SELECT * from flights') # c.execute executes the SQL command to get all rows
+    flights = c.fetchall() # Retrieves all rows returned by the query
+    conn.close() # Ends connection
+    return jsonify([dict(f) for f in flights]) # Converts rows to JSON and sends them to the browser
