@@ -38,6 +38,9 @@ Start date: 5/15/2026
 Expected finish date: 5/17/2026
 Actual finish date: 5/15/2026
 
-DELIVERABLE ? - Database
+DELIVERABLE 4 - Database
 
 Create SQL database containing the flight information, import them into HTML
+
+Start date: 5/20/2026
+Expected finish date: 5/22/2026
