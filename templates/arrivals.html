@@ -45,26 +45,27 @@
         // console.log(flights); // Prints data to developer console
         const tbody = document.getElementById('listOfFlights'); // Finds empty tbody in HTML by id
 
-        var i = 0;
+        // var i = 0;
 
-        flights.forEach((flight) => { // Loops through every flight in the JS list created using response => response.json.
+        // flights.forEach((flight) => { // Loops through every flight in the JS list created using response => response.json.
+        for(var i = 0; i < flights.length; i++)
+        {
             const row = document.createElement('tr'); // createElement creates new element
             row.classList.add('flight'); // Assigns the row to a class
             // Creates cells using real data
             row.innerHTML = `
-                <td>${flight.airline}</td>
-                <td>${flight.flight}</td>
-                <td>${flight.arriving_from}</td>
-                <td>${flight.scheduled_arrival}</td>
-                <td class='status'>${flight.status}</td>
+                <td>${flights[i].airline}</td>
+                <td>${flights[i].flight}</td>
+                <td>${flights[i].arriving_from}</td>
+                <td>${flights[i].scheduled_arrival}</td>
+                <td class='status'>${flights[i].status}</td>
             `;
             tbody.appendChild(row); // Appends the row to the page.
 
-            var status = flight.status
+            var status = flights[i].status
 
             changeRowStyleStatus(status, i); // Changes the row, status text, etc. based on status, using flight.status (from the data) and the current increment value.
-            i++;
-    });
+        }
     });
 </script>
 </body>
