@@ -39,14 +39,16 @@
     </div>
 </section>
 <script> // Should be at the bottom so all HTML loads before script runs
-    fetch('http://127.0.0.1:5000/api/flights') // Sends request to Flask, like viewing the page in the browser.
-    .then(response => response.json())  // Converts response from raw text to JS list
+    fetch('http://127.0.0.1:5000/api/flights') // Sends request to Flask, like viewing the page in the browser does.
+    .then(response => response.json())  // Converts response from raw text to list
     .then(flights => { // Runs code with data
         // console.log(flights); // Prints data to developer console
         const tbody = document.getElementById('listOfFlights'); // Finds empty tbody in HTML by id
 
-        flights.forEach((flight, i) => { // Loops through every flight in the JS list created using response => response.json. i auto increments.
-            const row = document.createElement('tr'); // Creates new row
+        var i = 0;
+
+        flights.forEach((flight) => { // Loops through every flight in the JS list created using response => response.json.
+            const row = document.createElement('tr'); // createElement creates new element
             row.classList.add('flight'); // Assigns the row to a class
             // Creates cells using real data
             row.innerHTML = `
@@ -58,7 +60,10 @@
             `;
             tbody.appendChild(row); // Appends the row to the page.
 
-            changeRowStyleStatus(flight.status, i); // Changes the row, status text, etc. based on status, using flight.status (from the data) and the current increment value.
+            var status = flight.status
+
+            changeRowStyleStatus(status, i); // Changes the row, status text, etc. based on status, using flight.status (from the data) and the current increment value.
+            i++;
     });
     });
 </script>
