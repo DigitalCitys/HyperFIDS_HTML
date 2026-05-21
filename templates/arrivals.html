@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HyperFIDS - Arrivals</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<section id="headerofinterface">
+    <div id="arrivals">
+        <img id="landingPlaneIcon" src="/static/images/airplanelandingraster.png" alt="landingPlane">
+        <h1>Arrivals</h1>
+    </div>
+
+    <div id="dateAndTime">
+        <p id="date"></p>
+        <p id="time"></p>
+    </div>
+    <script src="static/time.js"></script>
+</section>
+<section id="flights">
+    <table>
+        <tr id="colheader">
+            <th>Airline</th>
+            <th>Flight</th>
+            <th>Arriving From</th>
+            <th>Scheduled Arrival</th>
+            <th>Status</th>
+        </tr>
+        <tbody id="listOfFlights">
+        <!--JS fills tbody in dynamically. Needs an id so JS knows where to put the data.-->
+
+        </tbody>
+        <script src="../index.js">
+        </script>
+        <script>
+            for(var i = 0; i < 4; i++)
+            {
+                let status = document.getElementsByClassName('status')[i].textContent;
+                changeRowStyleStatus(status, i);
+            }
+        </script>
+    </table>
+    <div id="bottomOfInterface">
+        <p>Welcome to DigitalCitys International Airport</p>
+        <p>Safe travels!</p>
+    </div>
+</section>
+<script> // Should be at the bottom so all HTML loads before script runs
+    fetch('http://127.0.0.1:5000/api/flights') // Sends request to Flask, like viewing the page in the browser.
+    .then(response => response.json())  // Converts response from raw text to JS list
+    .then(flights => { // Runs code with data
+        console.log(flights); // Prints data to developer console
+    });
+</script>
+</body>
+</html>

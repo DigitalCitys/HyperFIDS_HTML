@@ -1,4 +1,4 @@
-from flask import Flask, jsonify # Flask is the web server framework, and jsonify converts Python data into JSON, the format expected by browsers.
+from flask import Flask, jsonify, render_template # Flask is the web server framework, and jsonify converts Python data into JSON, the format expected by browsers.
 import sqlite3
 
 # Flask listens for requests from the browser, gets data from the database, and sends it to the browser.
@@ -18,6 +18,10 @@ def get_flight_data():
     flights = c.fetchall() # Retrieves all rows returned by the query
     conn.close() # Ends connection
     return jsonify([dict(f) for f in flights]) # Converts rows to JSON and sends them to the browser
+
+@app.route('/')
+def index():
+    return render_template('arrivals.html')
 
 if __name__ == '__main__': # Makes it so that the server only runs if the file is launched directly, not if it gets imported by something else
     app.run(debug=True) # debug=True means that Flask handles errors by showing the error.
