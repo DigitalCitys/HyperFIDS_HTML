@@ -18,3 +18,6 @@ def get_flight_data():
     flights = c.fetchall() # Retrieves all rows returned by the query
     conn.close() # Ends connection
     return jsonify([dict(f) for f in flights]) # Converts rows to JSON and sends them to the browser
+
+if __name__ == '__main__': # Makes it so that the server only runs if the file is launched directly, not if it gets imported by something else
+    app.run(debug=True) # debug=True means that Flask handles errors by showing the error.
