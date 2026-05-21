@@ -11,7 +11,7 @@ app = Flask(__name__) # Creates web app. __name__ is a built-in Python variable 
 
 @app.route('/api/flights') # Flask runs this function when the browser visits the URL '/api/flights'
 def get_flight_data():
-    conn = sqlite3.connect('flightdata.db')
+    conn = sqlite3.connect('flightdata.db') # Connects to the database
     conn.row_factory = sqlite3.Row # Makes each DB row behave like a dictionary so that we can convert the data to JSON.
     c = conn.cursor() # Cursor is like the other person on the end of a telephone call
     c.execute('SELECT * from flights') # c.execute executes the SQL command to get all rows

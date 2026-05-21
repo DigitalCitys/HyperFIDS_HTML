@@ -6,7 +6,6 @@ function changeRowStyleStatus(status, i)
     if(status === "LANDED")
     {
         document.getElementsByClassName('status')[i].style.color = 'lawngreen';
-        // document.getElementsByClassName('flight')[0].style.backgroundColor = 'darkred';
     }
     else if(status === "DELAYED")
     {
