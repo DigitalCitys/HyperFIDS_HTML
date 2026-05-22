@@ -7,14 +7,14 @@ import sqlite3
 
 app = Flask(__name__) # Creates web app. __name__ is a built-in Python variable that tells Flask where your project lives so it can find your files.
 
-# Write a route, a URL that Flask listens for. When the browser visits the URL, Flask runs a function.
+# A route is a URL that Flask listens for. When the browser visits the URL, Flask runs a function.
 
-def connect_db(db, sqlCommand):
+def connect_db(db, sqlcommand):
     conn = sqlite3.connect(db)  # Connects to the database
     conn.row_factory = sqlite3.Row  # Makes each DB row behave like a dictionary so that we can convert the data to JSON.
-    c = conn.cursor()  # Cursor is like the other person on the end of a telephone call
-    c.execute(sqlCommand)  # c.execute executes the SQL command to get all rows
-    table = c.fetchall()  # Retrieves all rows returned by the query
+    c = conn.cursor()  # Cursor is like the other person on the end of a telephone call, but they provide data.
+    c.execute(sqlcommand)  # execute executes the SQL command to get all rows
+    table = c.fetchall()  # Fetchall retrieves all rows returned by the query
     conn.close()  # Ends connection
     return jsonify([dict(r) for r in table])  # Converts rows to JSON and sends them to the browser
 
