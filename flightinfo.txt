@@ -44,3 +44,6 @@ Create SQL database containing the flight information, import them into HTML
 
 Start date: 5/20/2026
 Expected finish date: 5/22/2026
+Finish date: 5/22/2026
+
+Notes: Built with assistance from Claude. Most comments were also written by Claude to explain how the code works so that I and others understand it better. Some modifications to the code and comments were made by me. -Giulia

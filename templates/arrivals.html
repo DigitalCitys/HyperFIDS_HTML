@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HyperFIDS - Arrivals</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<section id="headerofinterface">
+    <div id="arrivals">
+        <img id="landingPlaneIcon" src="/static/images/airplanelandingraster.png" alt="landingPlane">
+        <h1>Arrivals</h1>
+    </div>
+
+    <div id="dateAndTime">
+        <p id="date"></p>
+        <p id="time"></p>
+    </div>
+    <script src="../static/time.js"></script>
+</section>
+<section id="flights">
+    <table>
+        <tr id="colheader">
+            <th>Airline</th>
+            <th>Flight</th>
+            <th>Arriving From</th>
+            <th>Scheduled Arrival</th>
+            <th>Status</th>
+        </tr>
+        <tbody id="listOfFlights">
+        <!--JS fills tbody in dynamically. Needs an id so JS knows where to put the data.-->
+        </tbody>
+        <script src="../static/index.js">
+        </script>
+    </table>
+    <div id="bottomOfInterface">
+        <p>Welcome to DigitalCitys International Airport</p>
+        <p>Safe travels!</p>
+    </div>
+</section>
+<script> // Should be at the bottom so all HTML loads before script runs
+    fetch('http://127.0.0.1:5000/api/flights') // Sends request to Flask, like viewing the page in the browser does.
+    .then(response => response.json())  // Converts response from raw text to list
+    .then(flights => { // Runs code with data
+        // console.log(flights); // Prints data to developer console
+        const tbody = document.getElementById('listOfFlights'); // Finds empty tbody in HTML by id
+
+        // var i = 0;
+
+        // flights.forEach((flight) => { // Loops through every flight in the JS list created using response => response.json.
+        for(var i = 0; i < flights.length; i++)
+        {
+            const row = document.createElement('tr'); // createElement creates new element
+            row.classList.add('flight'); // Assigns the row to a class
+            // Creates cells using real data
+            row.innerHTML = `
+                <td>${flights[i].airline}</td>
+                <td>${flights[i].flight}</td>
+                <td>${flights[i].arriving_from}</td>
+                <td>${flights[i].scheduled_arrival}</td>
+                <td class='status'>${flights[i].status}</td>
+            `;
+            tbody.appendChild(row); // Appends the row to the page.
+
+            var status = flights[i].status
+
+            changeRowStyleStatus(status, i); // Changes the row, status text, etc. based on status, using flight.status (from the data) and the current increment value.
+        }
+    });
+</script>
+</body>
+</html>
