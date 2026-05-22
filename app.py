@@ -18,10 +18,13 @@ def connect_db(db, sqlCommand):
     conn.close()  # Ends connection
     return jsonify([dict(r) for r in table])  # Converts rows to JSON and sends them to the browser
 
-@app.route('/api/flights') # Flask runs this function when the browser visits the URL '/api/flights'
+@app.route('/api/flights')
 def get_flight_data():
-    rows = connect_db('flightdata.db', 'SELECT * FROM flights')
-    return rows
+    try:
+        rows = connect_db('flightdata.db', 'SELECT * FROM flights')
+        return rows
+    except Exception as e:
+        return jsonify({'error': 'Could not retrieve flight data', 'details': str(e)}), 500
 
 @app.route('/')
 def index():
