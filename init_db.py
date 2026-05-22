@@ -17,10 +17,10 @@ status                  TEXT NOT NULL);
 
 c.execute('''INSERT INTO flights(airline,flight,arriving_from,scheduled_arrival,status) 
 VALUES
-    ('Atlas Global', 'KK 1335', 'Beirut', '08:40', 'LANDED'),
-    ('Turkish Airlines', 'TK 879', 'Tehran', '08:40', 'LANDED'),
-    ('American Eagle', 'AE 123', 'Puerto Rico', '13:15', 'DELAYED'),
-    ('Air Canada', '224', 'Chicago', '12:00', 'CANCELLED');
+    ('DigitalCitys Airlines', 'DC 1337', 'Las Vegas', '09:55', 'LANDED'),
+    ('DigitalCitys Airlines', 'DC 2040', 'Chicago', '09:55', 'LANDED'),
+    ('DigitalCitys Airlines', 'DC 2026', 'Los Angeles', '12:00', 'DELAYED'),
+    ('DigitalCitys Airlines', 'DC 2006', 'London', '15:00', 'CANCELLED');
 ''')
 
 conn.commit() # This is how inserts save to file
