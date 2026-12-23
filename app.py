@@ -1,34 +1,64 @@
-from flask import Flask, jsonify, render_template # Flask is the web server framework, and jsonify converts Python data into JSON, the format expected by browsers.
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer 
+import json
 import sqlite3
+from pathlib import Path
+from urllib.parse import urlsplit
 
-# Flask listens for requests from the browser, gets data from the database, and sends it to the browser.
+ROOT = Path(__file__).resolve().parent
 
-# Browser = customer, Flask = waiter, database = kitchen, HTML page = table where food is served
+def connect_db(db, sqlcommand): # Uses sqlite
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+    c = conn.cursor()
+    c.execute(sqlcommand)
+    table = c.fetchall()
+    conn.close()
+    return [dict(r) for r in table]
 
-app = Flask(__name__) # Creates web app. __name__ is a built-in Python variable that tells Flask where your project lives so it can find your files.
+class RequestHandler(SimpleHTTPRequestHandler): # This class was made to carry out the functionality for showing the SQL data in the web browser without Flask, which this program used to be powered by.
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
 
-# A route is a URL that Flask listens for. When the browser visits the URL, Flask runs a function.
+    def do_GET(self):
+        apiurl = urlsplit(self.path).path
 
-def connect_db(db, sqlcommand):
-    conn = sqlite3.connect(db)  # Connects to the database
-    conn.row_factory = sqlite3.Row  # Makes each DB row behave like a dictionary so that we can convert the data to JSON.
-    c = conn.cursor()  # Cursor is like the other person on the end of a telephone call, but they provide data.
-    c.execute(sqlcommand)  # execute executes the SQL command to get all rows
-    table = c.fetchall()  # Fetchall retrieves all rows returned by the query
-    conn.close()  # Ends connection
-    return jsonify([dict(r) for r in table])  # Converts rows to JSON and sends them to the browser
+        if apiurl == "/":
+            body = (ROOT / "templates" / "arrivals.html").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
 
-@app.route('/api/flights')
-def get_flight_data():
+        if apiurl.startswith("/static/"):
+            requested_file = Path(self.translate_path(apiurl)).resolve()
+            static_root = (ROOT / "static").resolve()
+            if requested_file.is_file() and static_root in requested_file.parents:
+                super().do_GET()
+            else:
+                self.send_error(404)
+            return
+
+        if apiurl != "/api/flights":
+            self.send_error(404)
+            return
+        
+        try:
+            rows = connect_db(ROOT / 'flightdata.db', 'SELECT * FROM flights')
+        except Exception as e:
+            self.send_error(500, str(e))
+            return
+        body = json.dumps(rows).encode('utf-8')
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(body)
+
+
+if __name__ == '__main__':
+    server = ThreadingHTTPServer(("127.0.0.1", 5000), RequestHandler)
     try:
-        rows = connect_db('flightdata.db', 'SELECT * FROM flights')
-        return rows
-    except Exception as e:
-        return jsonify({'error': 'Could not retrieve flight data', 'details': str(e)}), 500
-
-@app.route('/')
-def index():
-    return render_template('arrivals.html')
-
-if __name__ == '__main__': # Makes it so that the server only runs if the file is launched directly, not if it gets imported by something else
-    app.run(debug=True) # debug=True means that Flask handles errors by showing the error.
+        server.serve_forever()
+    finally:
+        server.server_close()

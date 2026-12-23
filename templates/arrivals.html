@@ -39,7 +39,7 @@
     </div>
 </section>
 <script> // Should be at the bottom so all HTML loads before script runs
-    fetch('http://127.0.0.1:5000/api/flights') // Sends request to Flask, like viewing the page in the browser does.
+    fetch('/api/flights')
     .then(response => response.json())  // Converts response from raw text to list
     .then(flights => { // Runs code with data
         // console.log(flights); // Prints data to developer console
